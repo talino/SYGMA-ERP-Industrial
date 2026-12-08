@@ -1,0 +1,152 @@
+<Window x:Class="SYGMA.Desktop.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SYGMA — Acesso"
+        Width="1000"
+        Height="650"
+        MinWidth="900"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#07111F" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.15*"/>
+            <ColumnDefinition Width="0.85*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="1,1">
+                    <GradientStop Color="#12344D"
+                                  Offset="0"/>
+                    <GradientStop Color="#07111F"
+                                  Offset="0.7"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <StackPanel Margin="42"
+                        VerticalAlignment="Center">
+
+                <Border Width="92"
+                        Height="92"
+                        HorizontalAlignment="Left"
+                        Background="#25CFC0"
+                        CornerRadius="25">
+
+                    <TextBlock Text="S"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="50"
+                               FontWeight="Bold"
+                               Foreground="#07111F"/>
+                </Border>
+
+                <TextBlock Margin="0,25,0,0"
+                           Text="SYGMA"
+                           FontSize="56"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+
+                <TextBlock Text="ERP industrial para o setor óptico" TextWrapping="Wrap"
+                           FontSize="18"
+                           Foreground="#A7BCD0"/>
+
+                <TextBlock
+                           Margin="0,22,0,0"
+                           Text="Controle de lentes, insumos, movimentações e produção com segurança e rastreabilidade."
+                           TextWrapping="Wrap"
+                           LineHeight="25"
+                           FontSize="15"
+                           Foreground="#829BB3"/>
+
+                <StackPanel Margin="0,26,0,0">
+                    <TextBlock Margin="0,6"
+                               Text="✓ Banco de dados local"
+                               Foreground="#68E7D9"/>
+
+                    <TextBlock Margin="0,6"
+                               Text="✓ Leitura por código de barras"
+                               Foreground="#68E7D9"/>
+
+                    <TextBlock Margin="0,6"
+                               Text="✓ Funciona sem internet"
+                               Foreground="#68E7D9"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Column="1"
+              Background="#0B1829">
+
+            <Border MaxWidth="370" Margin="18"
+                    Padding="28"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Stretch"
+                    Background="#0E1D30"
+                    BorderBrush="#213750"
+                    BorderThickness="1"
+                    CornerRadius="20">
+
+                <StackPanel>
+                    <TextBlock Text="Bem-vindo"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+
+                    <TextBlock Margin="0,6,0,30"
+                               Text="Entre para acessar o SYGMA."
+                               Foreground="#8FA5BC"/>
+
+                    <TextBlock Margin="0,0,0,7"
+                               Text="E-mail"
+                               Foreground="#C8D7E6"
+                               FontWeight="SemiBold"/>
+
+                    <TextBox x:Name="EmailTextBox"
+                             Height="45"
+                             Padding="13,0"
+                             VerticalContentAlignment="Center"
+                             Text="admin@sygma.local"
+                             Foreground="White"
+                             Background="#081422"
+                             BorderBrush="#263D57"/>
+
+                    <TextBlock Margin="0,20,0,7"
+                               Text="Senha"
+                               Foreground="#C8D7E6"
+                               FontWeight="SemiBold"/>
+
+                    <PasswordBox x:Name="PasswordInput"
+                                 Height="45"
+                                 Padding="13,0"
+                                 VerticalContentAlignment="Center"
+                                 Foreground="White"
+                                 Background="#081422"
+                                 BorderBrush="#263D57"
+                                 KeyDown="PasswordInput_KeyDown"/>
+
+                    <TextBlock x:Name="ErrorTextBlock"
+                               Margin="0,15,0,0"
+                               Visibility="Collapsed"
+                               Foreground="#FF7E8B"
+                               TextWrapping="Wrap"/>
+
+                    <Button Height="48"
+                            Margin="0,25,0,0"
+                            Content="Entrar no SYGMA"
+                            Background="#25CFC0"
+                            Foreground="#06111E"
+                            BorderThickness="0"
+                            FontWeight="Bold"
+                            Cursor="Hand"
+                            Click="LoginButton_Click"/>
+
+                    <TextBlock Margin="0,20,0,0" Foreground="#A8BDD1" TextWrapping="Wrap" Text="Acesso restrito. Utilize sua conta cadastrada."/>
+                    <TextBlock Text="SYGMA 1.0 · RC21" Foreground="#8FA5BC" FontSize="11" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

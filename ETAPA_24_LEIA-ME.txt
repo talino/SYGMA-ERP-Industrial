@@ -1,0 +1,23 @@
+﻿SYGMA ERP Industrial - Etapa 24 - Instalador RC24
+
+Base: Etapa 23.2 homologada visualmente no Windows.
+Feche todas as versoes do SYGMA. Extraia este ZIP em uma pasta nova.
+Se ja houver dados de producao, crie e verifique um backup antes de atualizar.
+Execute GERAR_INSTALADOR.cmd (requer SDK .NET 10 e Inno Setup 6/7).
+A restauracao de dependencias pode exigir internet. O instalador nao exige SDK.
+O script publica em Release, win-x64, self-contained, modo PRODUCAO exclusivo,
+valida o catalogo, os 272 arquivos SPR/PNG e a ausencia de outros bancos,
+e aciona o Inno Setup. O EXE fica em bin\Etapa24\<identificador>\.
+Copie somente SYGMA_Setup_1.0_RC24.exe para o pendrive; guarde o SHA256 e o log.
+Nao e necessario levar a pasta publish ou o codigo-fonte para instalar.
+
+A instalacao e por usuario Windows. AppId e pastas de producao da RC18 preservados.
+Banco de producao: %LOCALAPPDATA%\SYGMA_Producao.
+Teste e homologacao nao sao migrados. Uma instalacao nova solicita administrador.
+Nenhum dado de teste e distribuido. Em atualizacoes, os dados existentes devem
+permanecer fora da pasta do programa. Teste antes de uso comercial.
+
+RC24 e candidata a lancamento, nao a versao final homologada.
+Pendentes: impressao fisica GM670 e leitura do codigo de barras, testes manuais
+completos, instalacao/atualizacao/desinstalacao, assinatura digital.
+Teste inicialmente em outra conta Windows ou computador descartavel.

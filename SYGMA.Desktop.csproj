@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>InstallAssets\SYGMA.ico</ApplicationIcon>
+    <Version>1.0.0-rc.24</Version>
+    <Product>SYGMA ERP Industrial</Product>
+    <DefineConstants Condition="'$(SygmaProduction)' == 'true'">$(DefineConstants);SYGMA_PRODUCTION</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(SygmaHomologation)' == 'true'">
+    <DefineConstants>$(DefineConstants);SYGMA_HOMOLOGATION</DefineConstants>
+  </PropertyGroup>
+  <Target Name="ValidateHomologationMode" BeforeTargets="PrepareForBuild" Condition="'$(SygmaHomologation)' == 'true' and ('$(SygmaProduction)' == 'true' or '$(SygmaIntegration)' == 'true')">
+    <Error Text="Homologation cannot be combined with production or integration mode." />
+  </Target>
+
+  <PropertyGroup Condition="'$(SygmaIntegration)' == 'true'">
+    <DefineConstants>$(DefineConstants);SYGMA_INTEGRATION</DefineConstants>
+    <StartupObject>SYGMA.Desktop.Tests.IntegrationRunner</StartupObject>
+    <OutputType>Exe</OutputType>
+    <DisableWinExeOutputInference>true</DisableWinExeOutputInference>
+  </PropertyGroup>
+  <Target Name="ValidateIntegrationMode" BeforeTargets="PrepareForBuild" Condition="'$(SygmaIntegration)' == 'true' and '$(SygmaProduction)' == 'true'">
+    <Error Text="Integration test mode cannot be combined with production." />
+  </Target>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="GM670\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="InstallAssets\catalogo_inicial.db" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

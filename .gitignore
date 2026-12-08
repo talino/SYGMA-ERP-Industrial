@@ -1,0 +1,34 @@
+# Build / IDE
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+# Dados locais e backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.sygbackup
+*.zip
+*.log
+*.bak
+RESULTADO_*.txt
+SYGMA_Backup*/
+# Excecao: catalogo inicial de distribuicao revisado
+!/InstallAssets/catalogo_inicial.db
+# Credenciais e binarios
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.exe
+*.dll

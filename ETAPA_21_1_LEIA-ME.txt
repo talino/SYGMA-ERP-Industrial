@@ -1,0 +1,30 @@
+SYGMA - Etapa 21.1 / RC21.1 - Seguranca e estabilidade
+Base: Etapa 21. Feche todas as versoes e faca backup da pasta de teste antes de abrir.
+Nao gere instalador nesta etapa. Compile e execute VALIDAR_ETAPA_21_1.ps1 no Windows.
+
+Backup protegido: Configuracoes > Backup e restauracao > Backup protegido.
+Formato .sygbackup: AES-256-GCM, salt 16 bytes, nonce 12 bytes, tag 16 bytes,
+PBKDF2-SHA256 600000 iteracoes; senha separada de 12 a 128 caracteres.
+Limite: 64 MiB de ZIP compactado. Verificar backup e Restaurar backup aceitam ZIP
+ou SYGBACKUP; a verificacao do ambiente e do SQLite continua obrigatoria.
+Nao ha recuperacao de senha. Guarde-a separadamente. Arquivos temporarios em claro
+sao excluidos ao final (melhor esforco, nao exclusao segura); use disco protegido.
+Backups automaticos, ZIPs comuns, copia pre-restauracao e banco ativo NAO sao
+criptografados. A restauracao real deve ser testada em ambiente isolado.
+
+CPF/CNPJ: verifica digitos numericos e CNPJ alfanumerico modulo 11, ASCII menos 48.
+Documento continua opcional; cadastros antigos nao sao alterados automaticamente.
+Ao salvar um cadastro com documento invalido, corrija-o primeiro ou deixe vazio
+se apropriado. Validacao matematica nao consulta cadastro oficial.
+
+Historico de etiquetas: 50 registros por pagina, filtros e totais sobre todos os
+resultados. A consulta ainda pode varrer os registros ao pesquisar texto.
+Logs: Configuracoes > Auditoria > Abrir logs tecnicos. Rotacao em 1 MiB com uma
+copia anterior. Identificador, tipo de erro e metodos, sem mensagens da excecao,
+parametros SQL ou senhas. Falhas nao tratadas da interface encerram o aplicativo.
+Nao registra todos os erros tratados de todos os modulos.
+
+Validacao local: confira o script, que compila WPF, verifica 272 hashes GM670,
+e testa as classes reais de documento e criptografia em arquivos descartaveis.
+Nenhum teste desse script altera o banco real. Ainda falta rodar no Windows,
+homologar restauracao, testar todos os modulos e a impressora fisica.

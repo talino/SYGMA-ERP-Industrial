@@ -1,0 +1,23 @@
+SYGMA - ETAPA 22 / RC22 - testes integrados
+Base: Etapa 21.1, sem gerar instalador.
+
+Feche todas as versoes e extraia em pasta nova. Execute no PowerShell, na pasta do projeto:
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\VALIDAR_ETAPA_22.ps1
+O script compila a aplicacao normal e executa os testes unitarios anteriores. Em outra
+pasta temporaria compila o mesmo codigo com SygmaIntegration=true e ponto de entrada
+IntegrationRunner. O executor usa uma copia do catalogo inicial e dados sinteticos,
+com identificador TESTE_INTEGRADO e caminhos exclusivos sob %TEMP%. Ele nunca usa
+SYGMA_Etiquetas_Teste nem SYGMA_Producao. Limpeza temporaria em melhor esforco.
+O relatorio RESULTADO_ETAPA_22_*.txt e criado na pasta do projeto. Se falhar, envie o
+relatorio ou a primeira mensagem de erro; nao interprete falha como teste aprovado.
+Nao abra nem distribua o executor de integracao como aplicacao normal.
+
+Cenario: compra 10 (4+6), estorno de 6, entrada manual 2 e estorno, producao 10 com
+8 aprovadas, venda 5, baixa financeira parcial e estorno, saldo 12 ao final. Tambem
+verifica login, perfis, documentos, datas BR, consultas BI, arquivos GM670, historico,
+numeracao, backup protegido, restauracao e integridade SQLite. As etiquetas novas
+usam a imagem de um modelo original como amostra de exportacao, nao validam o editor.
+A auditoria NuGet e informativa e exige fonte acessivel. Os testes nao validam toda
+a interface WPF, impressora fisica, desempenho sob carga nem atualizacao do instalador.
+O executor deve ser compilado e rodado no Windows. Apos sucesso, dotnet run --no-build
+abre a aplicacao normal da pasta original, com o banco de teste ja existente.

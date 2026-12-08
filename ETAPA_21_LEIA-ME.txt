@@ -1,0 +1,34 @@
+SYGMA - ETAPA 21 / RC21 - Integridade e manutencao
+
+Base: Etapa 20, inclusive a correcao de legibilidade 19.1.
+Antes de iniciar: feche todas as versoes do SYGMA. Confirme que nao ha restauracao
+pendente. Copie a pasta inteira de dados de teste para outro local protegido.
+Nao execute versões anteriores sobre o banco atualizado. Nao gere instalador agora.
+
+Mudancas:
+- DatabaseVersion base permanece 8; SygmaMaintenanceVersion=1 identifica a migracao
+  aditiva, com cinco indices para consultas. Versoes base diferentes de 8 sao rejeitadas.
+- SygmaEnvironment identifica TESTE ou PRODUCAO. Bases antigas sem marca recebem a
+  marca do ambiente em que forem abertas. Confirme que o banco esta na pasta correta.
+- Configuracoes > Integridade do estoque: conferir, comparar e sincronizar somente
+  Products.Quantity com Inventory.Quantity, mediante confirmacao ADMIN. O saldo
+  oficial e o historico de movimentacoes nao sao alterados. Cada correcao tem auditoria.
+- Backups novos: manifesto v2 com ambiente, SHA-256 e verificacao do banco interno.
+  O automatico v2 tem nome AUTO_V2_*.zip. Backups v1 ainda podem ser verificados,
+  mas a restauracao automatica fica bloqueada. Recuperacao de v1 exige procedimento
+  assistido em ambiente isolado. Nao apague os arquivos antigos.
+- Auditoria: horario local do Windows com offset, UTC preservado no banco.
+- Verificacao de troca de senha usa a conexao/transacao ja aberta; acesso legado
+  ao catalogo exige permissao Produtos.
+
+Validacao neste ambiente: SQL em memoria nos dois bancos disponiveis (352 produtos
+cada), migracao repetida, reconciliacao e rollback, integridade e chaves estrangeiras.
+O plano SQLite usa o novo indice de movimentacoes por produto. 21 XAML bem formados;
+272 arquivos GM670 e banco inicial identicos a Etapa 20. Nao houve compilacao WPF,
+benchmark de desempenho ou teste de restauracao/login real neste ambiente.
+
+Pendencias: criptografia e autenticidade dos backups, migracao assistida legada,
+validacao de digitos CPF/CNPJ, paginacao do historico, otimizacao de sequencia GM670,
+migracoes completas das tabelas complementares, testes de seguranca e operacionais.
+O gerador de instalador existente nao foi atualizado nem executado; deve ser revisto
+na etapa final. O banco de dados atual do computador do usuario nao foi analisado.

@@ -1,0 +1,49 @@
+SYGMA — ETAPA 17 | BACKUP E RESTAURAÇÃO
+
+1. Feche todas as versões anteriores do SYGMA. Preserve uma cópia externa da pasta
+   %LOCALAPPDATA%\SYGMA_Etiquetas_Teste com o aplicativo fechado antes de atualizar.
+2. dotnet build
+3. dotnet list package --vulnerable --include-transitive
+4. dotnet run --no-build, se a compilação foi concluída.
+5. Configurações > Backup e restauração (somente administrador).
+
+BACKUP
+- Uma cópia automática na primeira abertura do dia, se não houver AUTO_YYYYMMDD_*.zip.
+  Não é um serviço em segundo plano; se o programa não abrir, não cria cópia.
+- Pasta padrão: %LOCALAPPDATA%\SYGMA_Backups_Teste. Não há limpeza automática.
+- Criar backup: escolha um ZIP novo. O arquivo não pode ficar na pasta de dados.
+- Bancos copiados via API de backup SQLite (não por cópia a quente dos arquivos).
+  Inclui o banco principal, histórico de etiquetas/numeração (se existir) e arquivos
+  JSON válidos da pasta ModelosEtiquetas. O editor sugere esta pasta ao salvar/abrir.
+- Modelos antigos salvos em outros locais devem ser copiados para a pasta de modelos.
+- Verificar ZIP: manifesto, tamanho, SHA-256, integridade e chaves estrangeiras SQLite,
+  versão do banco e presença de administrador ativo; arquivos inesperados são rejeitados.
+- Limites: 512 MB de dados, até 1000 arquivos. ZIP sem criptografia ou assinatura.
+  O hash detecta alterações acidentais, não comprova autoria. Proteja o destino e o acesso.
+- Não inclui código-fonte, executável, arquivos de exportação ou biblioteca de fábrica GM670
+  (a biblioteca continua no projeto). Faça também backup externo do código-fonte e exportações.
+
+RESTAURAÇÃO
+- Realize o primeiro teste SOMENTE com uma cópia descartável da base; mantenha o backup externo.
+- Escolha o ZIP e confirme. O programa verifica, cria PRE_RESTAURACAO_*.zip e prepara a troca.
+- Fecha o SYGMA. Reabra ESTA versão para aplicar a restauração antes de abrir as conexões.
+- A pasta anterior fica em %LOCALAPPDATA%\SYGMA_Etiquetas_Teste_Restore_Previous.
+  Em uma restauração posterior ela é arquivada em SYGMA_Backups_Teste\Anterior_... .
+- Se a troca for interrompida e a pasta de dados desaparecer, a próxima abertura recupera
+  a pasta anterior e informa a interrupção. Não abra versões anteriores neste processo.
+- A senha, permissões e registros voltam à data da cópia. Use a senha daquela data.
+- Preserva o maior número de projeto GM670 registrado no histórico/contador atual.
+  Arquivos existentes apenas na impressora ou em dispositivos externos não são conhecidos.
+- Restauração não desfaz operações físicas, pagamentos externos ou etiquetas impressas.
+- A interface exige banco atual acessível e administrador autenticado. Para desastre que
+  impeça o login, restauração assistida pela interface não estará disponível; preserve os
+  arquivos e utilize uma recuperação offline com suporte técnico e o aplicativo fechado.
+- O mutex evita duas instâncias da Etapa 17 na mesma sessão; não bloqueia versões anteriores
+  ou outros programas que abram o SQLite. Não execute versões simultaneamente.
+
+TESTE SUGERIDO
+- Crie um ZIP manual, verifique e abra sua pasta. Crie um lançamento fictício na base de teste.
+- Restaure a cópia anterior, reabra o aplicativo e confira que o lançamento não está presente.
+- Confira o ZIP PRE_RESTAURACAO e a pasta anterior, a autenticação, o histórico e a numeração.
+- Verifique o backup automático reabrindo o programa; deve existir apenas uma cópia AUTO no dia.
+- Não use dados reais antes da homologação. WPF/SQLite nativo precisam ser testados no Windows.

@@ -1,0 +1,21 @@
+SYGMA ERP Industrial — Etapa 18 / RC18
+
+Este pacote é código-fonte e gerador do instalador, NÃO é o instalador compilado.
+1. Feche o SYGMA. Preserve a versão 17.1 e faça backup da base de teste.
+2. Instale Inno Setup 6 ou 7 (https://jrsoftware.org/isdl.php), se necessário.
+3. No Windows com SDK .NET 10, extraia o pacote e execute GERAR_INSTALADOR.cmd.
+   O primeiro publish pode exigir internet para baixar o runtime e restaurar NuGet.
+4. O executável será criado em bin\Etapa18\SYGMA_Setup_1.0_RC18.exe.
+5. Execute o instalador na conta Windows que utilizará o sistema. Não execute como administrador.
+6. A primeira execução solicita a criação de um administrador. Guarde a senha com segurança.
+   Se necessário, use o e-mail escolhido na tela de login. Não existe senha padrão de produção.
+
+Ambientes:
+- dotnet run / Visual Studio (compilação comum): %LOCALAPPDATA%\SYGMA_Etiquetas_Teste
+- instalador: %LOCALAPPDATA%\SYGMA_Producao
+- backups de produção: %LOCALAPPDATA%\SYGMA_Backups_Producao
+- aplicação instalada: %LOCALAPPDATA%\Programs\SYGMA (padrão)
+Não há migração automática de dados de teste. A base inicial contém apenas esquema e catálogo óptico, 352 produtos, estoque e preços zerados. Nenhuma conta, cliente, fornecedor, movimento ou pedido original é incluído. A conta inicial é criada pelo operador. Atualizações e desinstalação não devem apagar a pasta de dados.
+O instalador é por usuário, x64, para Windows 10 22H2 / 11 compatíveis com .NET 10. O runtime é incluído. Não há assinatura digital; trata-se de candidato a homologação, não lançamento comercial. Em caso de alerta, confira a origem antes de executar; não desative proteções.
+
+Testes no Windows: compilar e publicar; conferir auditoria NuGet; instalar numa conta de teste; cadastrar administrador; confirmar catálogo e saldo zero; criar cliente fictício, backup, fechar e reabrir, reinstalar e confirmar dados; desinstalar e verificar preservação da pasta de produção; testar GM670 com uma etiqueta. Não use dados reais antes da homologação.

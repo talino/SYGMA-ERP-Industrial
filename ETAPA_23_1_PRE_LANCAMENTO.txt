@@ -1,0 +1,29 @@
+SYGMA - Etapa 23.1 - Pre-lancamento da RC22
+
+O aplicativo continua na RC22: nenhum C#, XAML ou banco foi alterado.
+Corrigidos somente os identificadores RC19 obsoletos do gerador e do .iss para RC22.
+Nao execute GERAR_INSTALADOR.cmd nesta etapa. A geracao final fica para o encerramento.
+
+Feche o SYGMA, extraia em uma pasta nova e execute:
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\VALIDAR_PRE_LANCAMENTO.ps1
+O script usa uma copia temporaria do fonte e publica em %LOCALAPPDATA%\SYGMA_PreLancamento\<id>.
+Pode precisar de internet para restaurar o runtime e pacotes NuGet. Nao chama o Inno Setup,
+nao executa o aplicativo, nao abre os bancos ativos e nao copia dados locais para a publicacao.
+Confere os arquivos essenciais, a biblioteca nativa SQLite, o hash do catalogo inicial e os
+272 arquivos GM670. O relatorio RESULTADO_PRE_LANCAMENTO_*.txt permanece no projeto.
+Em caso de falha, a pasta publicada pode estar incompleta; nao a execute.
+
+TESTES MANUAIS POSTERIORES (em uma VM ou conta Windows descartavel, sem dados reais):
+1. Copiar a pasta publicada inteira para a conta/VM de homologacao. Executar SYGMA.Desktop.exe.
+2. Confirmar primeira configuracao de administrador. Criar credenciais exclusivas de teste.
+3. Confirmar 352 produtos, estoque zero, nenhum cliente, fornecedor, pedido ou titulo inicial.
+4. Criar um cadastro ficticio, fechar e reabrir. Confirmar persistencia.
+5. Desconectar a internet; repetir login, consulta e exportacao de etiqueta. Reconectar depois.
+6. Conferir datas DD/MM/AAAA, textos dos formularios, menus e navegacao por teclado.
+7. Testar perfil restrito, logout, backup protegido e verificacao. Nao usar dados reais.
+8. A homologacao da impressora GM670 permanece pendente. Guardar os ZIPs originais e novos.
+9. Na etapa final, testar instalacao limpa, atualizacao da RC18 e desinstalacao com dados ficticios
+   em ambiente isolado. A publicacao desta etapa nao comprova essas operacoes.
+
+Limites: publicacao e testes manuais ainda devem ser executados no Windows. O instalador
+continua sem assinatura digital. Nao usar em producao comercial antes da homologacao.

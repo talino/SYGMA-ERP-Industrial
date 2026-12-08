@@ -1,0 +1,59 @@
+<UserControl x:Class="SYGMA.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Visão geral da indústria" Foreground="#E5F0F8" FontSize="23" FontWeight="SemiBold" Margin="7,0,0,5"/>
+            <TextBlock Text="Saldos e movimentações do banco local" Foreground="#A9BBCE" Margin="7,0,0,12"/>
+            <UniformGrid Columns="4" Margin="0,0,0,20">
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Produtos cadastrados" Style="{StaticResource CardLabelStyle}"/>
+                        <TextBlock x:Name="RegisteredProductsText" Text="0" Style="{StaticResource CardValueStyle}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Itens em estoque" Style="{StaticResource CardLabelStyle}"/>
+                        <TextBlock x:Name="ItemsInStockText" Text="0" Style="{StaticResource CardValueStyle}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Estoque baixo" Style="{StaticResource CardLabelStyle}"/>
+                        <TextBlock x:Name="LowStockText" Text="0" Foreground="#FF7D8A" Style="{StaticResource CardValueStyle}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Ordens abertas" Style="{StaticResource CardLabelStyle}"/>
+                        <TextBlock x:Name="OpenOrdersText" Text="0" Style="{StaticResource CardValueStyle}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource CardStyle}" Padding="22">
+                <StackPanel>
+                    <TextBlock Text="Movimentações recentes" Foreground="White" FontSize="18"
+                               FontWeight="SemiBold" Margin="0,0,0,20"/>
+                    <DataGrid x:Name="RecentMovementsGrid"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              MinHeight="230">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Produto" Binding="{Binding ProductName}" Width="*"/>
+                            <DataGridTextColumn Header="Tipo" Binding="{Binding MovementType}" Width="140"/>
+                            <DataGridTextColumn Header="Quantidade" Binding="{Binding Quantity}" Width="110"/>
+                            <DataGridTextColumn Header="Data" Binding="{Binding CreatedAt, StringFormat=dd/MM/yyyy HH:mm}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="NoMovementsText" Text="Nenhuma movimentação registrada."
+                               Foreground="#8FA5BC" HorizontalAlignment="Center" Margin="0,55"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

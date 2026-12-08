@@ -1,0 +1,5 @@
+ETAPA 17.1 - Ajuste de contraste
+Tema escuro para TabControl e TabItem, inclusive na central administrativa.
+Nenhuma alteração no banco, lógica de backup, credenciais ou arquivos GM670.
+Feche a versão anterior, extraia em pasta nova, execute dotnet build e dotnet run --no-build se a compilação passar.
+Validação visual em Windows pendente.

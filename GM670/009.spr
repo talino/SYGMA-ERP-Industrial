@@ -1,0 +1,34 @@
+{
+    "ExternDataInfo": {
+        "ExternMode": 0
+    },
+    "ImgItemInfo": [
+        {
+            "ImageAtX": 0,
+            "ImageAtY": 0,
+            "ImageHeight": 308,
+            "ImageIsColorConverse": false,
+            "ImagePixPath": "/Image/009_sygma_amplitude_extra_base_5_87_diam_75_78mm_200_d_foto.png",
+            "ImageRotate": 0,
+            "ImageWidth": 1216
+        }
+    ],
+    "TimeItemInfo": [
+        {
+            "TimeAtX": 1164,
+            "TimeAtY": 215,
+            "TimeAtZ": 0,
+            "TimeFont": "Helvetica,-1,40,5,50,0,0,0,0,0",
+            "TimeFontSpace": 0,
+            "TimeHorizontalScale": 10,
+            "TimeID": "",
+            "TimeIsBold": false,
+            "TimeIsItalic": false,
+            "TimeIsUnderline": false,
+            "TimeMode": "MMyy",
+            "TimeRotate": 90,
+            "TimeValidDays": 0,
+            "TimeVerticalScale": 10
+        }
+    ]
+}

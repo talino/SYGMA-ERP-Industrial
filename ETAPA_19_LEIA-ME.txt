@@ -1,0 +1,7 @@
+SYGMA ERP Industrial — Etapa 19 / RC19
+Refinamento visual: tema compartilhado WPF, campos, senhas, combos (inclusive editáveis), listas, botões, barras de rolagem, navegação com ícones e destaque persistente, login e dashboard.
+
+TESTE: Feche todas as instâncias. Faça backup do banco de teste. Abra o SYGMA.Desktop.csproj desta pasta ou execute dotnet build e dotnet run --no-build no PowerShell nesta pasta. Sem SygmaProduction, continua usando %LOCALAPPDATA%\SYGMA_Etiquetas_Teste.
+INSTALADOR: Execute GERAR_INSTALADOR.cmd com .NET 10 SDK e Inno Setup instalados. Saída esperada: bin\Etapa19\SYGMA_Setup_1.0_RC19.exe. O instalador preserva o AppId, local de instalação, mutex e diretório de dados de produção da RC18. Feche o aplicativo e faça backup de produção antes de atualizar. Não copie o banco de teste para produção. Não há assinatura digital.
+
+VALIDAÇÃO: Compilar no Windows, verificar login e criação de usuário, abrir todos os módulos, navegar via mouse e teclado, abrir filtros e combos (incluindo fonte editável do editor), testar digitação, rolagem vertical/horizontal, tabelas, telas pequenas, exportação GM670 e backup. O PNG/SPR original, renderizadores, banco inicial e regras de negócio não foram alterados. A compilação WPF e o novo EXE não foram gerados neste ambiente.

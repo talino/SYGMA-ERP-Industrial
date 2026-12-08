@@ -1,0 +1,37 @@
+SYGMA - Etapa 23.2 - Homologacao manual isolada
+
+Feche o SYGMA. Execute na pasta extraida:
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\VALIDAR_ETAPA_23_2.ps1
+
+O script publica Windows x64 com runtime incluido e verifica os hashes do catalogo
+inicial e dos 272 arquivos GM670. Pode precisar de internet para restaurar dependencias.
+Apos validar, abre o EXE de homologacao. Confira HOMOLOGACAO na barra de titulo.
+Nenhum instalador sera gerado. O script anterior 23.1 permanece disponivel, mas
+publica a versao de producao e nao deve ser usado para abrir a homologacao.
+
+Dados: %LOCALAPPDATA%\SYGMA_Homologacao_23_2
+Backups: %LOCALAPPDATA%\SYGMA_Backups_Homologacao_23_2
+Logs: %LOCALAPPDATA%\SYGMA_Homologacao_23_2_Logs
+Publicacao: %LOCALAPPDATA%\SYGMA_Publicacao_Homologacao\<id>
+As pastas de teste e producao permanecem separadas. Nao redirecione essas pastas.
+A primeira abertura cria uma base vazia de operacoes, com 352 produtos, e solicita
+um administrador. Use credenciais exclusivas e dados ficticios. As proximas aberturas
+usam a mesma base de homologacao. Para reabrir, use o EXE publicado (caminho no log).
+Nao copie a base de homologacao para teste ou producao.
+
+Roteiro manual:
+[ ] Primeira configuracao e login com senha de teste.
+[ ] 352 produtos, estoque 0, clientes/fornecedores/pedidos/titulos vazios.
+[ ] Criar cliente ficticio sem documento (se permitido), ou usar CPF valido de teste.
+[ ] Fechar e reabrir o mesmo EXE; conferir persistencia do cliente.
+[ ] Desconectar internet e testar login, consultas e exportacao de etiqueta.
+[ ] Conferir datas brasileiras, campos de senha e texto, menus e janelas menores.
+[ ] Criar usuario restrito; conferir bloqueio de modulos e voltar ao administrador.
+[ ] Criar backup protegido, verificar senha correta e rejeicao da incorreta.
+[ ] Restaurar apenas backup desta homologacao, apos backup atual e com dados ficticios.
+[ ] Gerar ZIP com etiqueta nova e outra personalizada; nao imprimir em producao.
+[ ] Repetir os 65 testes automatizados se necessario pelo VALIDAR_ETAPA_22.ps1.
+
+Ainda pendentes: compilacao e execucao deste modo no Windows, testes manuais,
+GM670 fisica, instalacao/atualizacao/desinstalacao e assinatura digital. A publicacao
+isolada nao equivale a validar o instalador definitivo. Nao executar GERAR_INSTALADOR.cmd.

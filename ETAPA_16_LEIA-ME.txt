@@ -1,0 +1,18 @@
+SYGMA — ETAPA 16 | SEGURANÇA E PERMISSÕES
+
+ATENÇÃO: faça backup com todas as versões do SYGMA fechadas, antes do primeiro login.
+O banco de teste continua em %LOCALAPPDATA%\SYGMA_Etiquetas_Teste.
+A migração modifica o hash da senha no primeiro login bem-sucedido. Versões anteriores não reconhecem o prefixo v2; não abra a mesma base em versões antigas. Para rollback, restaure uma cópia pré-migração separada, sabendo que ela não contém alterações feitas depois do backup.
+
+1. dotnet build
+2. dotnet list package --vulnerable --include-transitive
+3. dotnet run --no-build (apenas se a compilação foi concluída e para teste local)
+4. Entre com as credenciais anteriores. A senha padrão antiga e senhas temporárias exigem troca antes da abertura dos módulos. Use nova senha de 12 a 128 caracteres e guarde-a com segurança. Não envie senhas no chat.
+5. Configurações > Usuários / Perfis e permissões / Auditoria. Crie usuário de teste CONSULTA, com senha temporária. Saia e faça login como esse usuário: verifique menus e bloqueio de alterações e exportação; depois retorne como administrador.
+6. A tela de Configurações mostra a versão nativa SQLite efetiva. Esperado: 3.53.3, ou versão compatível posterior. Não suprima avisos NU1903.
+
+Perfis iniciais: ADMIN (integral), COMERCIAL, ESTOQUE, PRODUCAO, FINANCEIRO, CONSULTA, OPERADOR. ADMIN é imutável, e a própria conta não pode ser rebaixada/inativada. Outros perfis podem ser criados e personalizados. Quatro categorias de autorização: visualização, operação, aprovação/confirmação, exportação. Estornos administrativos mantêm a restrição ADMIN. O relatório consolidado expõe dados de todos os módulos: conceda acesso com cuidado. A visualização de cada módulo também inclui dados auxiliares associados (ex.: compras mostram fornecedores e produtos). O histórico administrativo não substitui os registros transacionais dos módulos.
+
+PBKDF2-SHA256 com 600000 iterações, salt aleatório de 16 bytes; migração automática do formato legado. Cinco tentativas inválidas em conta ativa causam bloqueio por 5 minutos. Sessão encerra a aplicação após 15 minutos sem entrada de teclado/mouse/toque; alterações não salvas são descartadas. Sem criptografia do SQLite: restrinja acesso à pasta de dados no Windows. Permissões do aplicativo não impedem acesso direto ao banco por quem possui acesso ao arquivo. Não execute com dados reais antes da homologação. Sem proteção contra adulteração dos registros locais por administrador do sistema operacional. Não há controle de sessão distribuído nem auditoria de toda leitura.
+
+A atualização do pacote SQLitePCLRaw.lib.e_sqlite3 para 3.53.3 deve ser confirmada por restauração, auditoria NuGet e execução no Windows. Não foi possível compilar WPF neste ambiente. Não foi realizado teste físico da GM670. As datas DD/MM/AAAA e a biblioteca original de etiquetas permanecem preservadas.
